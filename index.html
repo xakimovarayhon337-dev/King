@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KING — Erkaklar Kiyim Do'koni</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-white text-neutral-900 antialiased">
+
+  <!-- Announcement Bar -->
+  <div class="bg-black text-white text-[11px] tracking-[0.2em] uppercase text-center py-2.5 px-4">
+    Yangi Kuz–Qish Kolleksiyasi 2026 &nbsp;|&nbsp; O'zbekiston bo'ylab bepul yetkazib berish
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="#" class="flex items-center gap-2 text-2xl font-bold tracking-[0.25em] uppercase">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 18h18v2H3v-2zm0-2l2-9 5 4 2-6 2 6 5-4 2 9H3z"/>
+          </svg>
+          KING
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.16em] text-neutral-600">
+          <a href="#katalog" onclick="setCategory('Barchasi')" class="hover:text-black transition">Katalog</a>
+          <a href="#katalog" onclick="setCategory('Kostyumlar')" class="hover:text-black transition">Kostyumlar</a>
+          <a href="#katalog" onclick="setCategory('Kurtkalar')" class="hover:text-black transition">Kurtkalar</a>
+          <a href="#lookbook" class="hover:text-black transition">Lookbook</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="relative hidden sm:block">
+          <svg class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input id="search-input" type="text" placeholder="Qidirish..." class="pl-9 pr-3 py-1.5 text-xs border border-neutral-200 focus:border-black outline-none w-44 lg:w-56 transition" />
+        </div>
+
+        <button onclick="document.getElementById('katalog').scrollIntoView({behavior:'smooth'})" aria-label="Sevimlilar" class="relative p-1.5 hover:text-black">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+          </svg>
+          <span class="wish-count hidden absolute -top-1 -right-1 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="openDrawer('cart-drawer')" aria-label="Savat" class="relative p-1.5 hover:text-black">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/>
+          </svg>
+          <span class="cart-count hidden absolute -top-1 -right-1 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative h-[82vh] min-h-[520px] bg-neutral-900 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1600&q=85" alt="KING Erkaklar Kolleksiyasi" class="w-full h-full object-cover object-center opacity-80" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-16 sm:pb-24 text-white">
+      <p class="text-xs uppercase tracking-[0.28em] text-neutral-200 mb-3">Yangi Mavsum • 2026</p>
+      <h1 class="text-4xl sm:text-6xl font-light tracking-tight max-w-2xl leading-[1.08]">
+        Zamonaviy Erkaklar Uchun <span class="font-semibold">Klassik Uslub</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-neutral-200 max-w-lg">
+        Minimalistik bichim, tabiiy matolar va mukammal tikuv. KING bilan o'z uslubingizni yarating.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#katalog" class="bg-white text-black px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-neutral-200 transition">
+          Kolleksiyani ko'rish
+        </a>
+        <a href="#lookbook" class="border border-white/70 text-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium hover:bg-white hover:text-black transition">
+          Lookbook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Showcase -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div onclick="setCategory('Kostyumlar')" class="group relative aspect-[3/4] overflow-hidden cursor-pointer bg-neutral-100">
+        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" alt="Kostyumlar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition flex items-end p-5">
+          <span class="text-white text-xs uppercase tracking-[0.22em] font-medium">Kostyumlar</span>
+        </div>
+      </div>
+      <div onclick="setCategory('Kurtkalar')" class="group relative aspect-[3/4] overflow-hidden cursor-pointer bg-neutral-100">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80" alt="Kurtkalar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition flex items-end p-5">
+          <span class="text-white text-xs uppercase tracking-[0.22em] font-medium">Kurtkalar</span>
+        </div>
+      </div>
+      <div onclick="setCategory('Ko\'ylaklar')" class="group relative aspect-[3/4] overflow-hidden cursor-pointer bg-neutral-100">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80" alt="Ko'ylaklar" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition flex items-end p-5">
+          <span class="text-white text-xs uppercase tracking-[0.22em] font-medium">Ko'ylaklar</span>
+        </div>
+      </div>
+      <div onclick="setCategory('Oyoq kiyim')" class="group relative aspect-[3/4] overflow-hidden cursor-pointer bg-neutral-100">
+        <img src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80" alt="Oyoq kiyim" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+        <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition flex items-end p-5">
+          <span class="text-white text-xs uppercase tracking-[0.22em] font-medium">Oyoq kiyim</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-neutral-200 pb-6 mb-8">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500">KING Katalog</p>
+        <h2 class="text-2xl sm:text-3xl font-light mt-1">Barcha Mahsulotlar</h2>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="results-count" class="text-xs text-neutral-500">24 ta mahsulot</span>
+        <select id="sort-select" class="text-xs border border-neutral-200 px-3 py-2 outline-none focus:border-black bg-white">
+          <option value="default">Saralash: Tavsiya etilgan</option>
+          <option value="price-asc">Narx: Arzondan qimmatga</option>
+          <option value="price-desc">Narx: Qimmatdan arzonga</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-6"></div>
+    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10"></div>
+  </section>
+
+  <!-- Editorial Banner -->
+  <section class="relative h-[56vh] min-h-[380px] bg-neutral-900 my-16 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=1600&q=85" alt="KING Editorial" class="w-full h-full object-cover opacity-70" />
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
+      <p class="text-xs uppercase tracking-[0.3em] mb-3">Limited Edition</p>
+      <h2 class="text-3xl sm:text-5xl font-light max-w-xl">Mukammal bichim. Vaqtga bo'ysunmas klassika.</h2>
+      <a href="#katalog" onclick="setCategory('Kostyumlar')" class="mt-6 border border-white px-7 py-3 text-xs uppercase tracking-[0.2em] hover:bg-white hover:text-black transition">Kostyumlarni ko'rish</a>
+    </div>
+  </section>
+
+  <!-- Lookbook -->
+  <section id="lookbook" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500">Ilhom</p>
+      <h2 class="text-2xl sm:text-3xl font-light mt-1">Lookbook 2026</h2>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=80" alt="Lookbook 1" class="aspect-[3/4] w-full object-cover" />
+      <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=900&q=80" alt="Lookbook 2" class="aspect-[3/4] w-full object-cover" />
+      <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=80" alt="Lookbook 3" class="aspect-[3/4] w-full object-cover" />
+      <img src="https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=900&q=80" alt="Lookbook 4" class="aspect-[3/4] w-full object-cover" />
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200 mt-20 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10 text-sm">
+      <div>
+        <div class="flex items-center gap-2 text-xl font-bold tracking-[0.25em] uppercase mb-3">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2zm0-2l2-9 5 4 2-6 2 6 5-4 2 9H3z"/></svg>
+          KING
+        </div>
+        <p class="text-neutral-500 text-xs leading-relaxed">Zamonaviy erkaklar kiyim-kechak va aksessuarlar do'koni. Sifat, uslub va ishonch.</p>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.18em] font-semibold mb-4">Katalog</h4>
+        <ul class="space-y-2 text-neutral-600 text-xs">
+          <li><a href="#katalog" onclick="setCategory('Kostyumlar')" class="hover:text-black">Kostyumlar</a></li>
+          <li><a href="#katalog" onclick="setCategory('Kurtkalar')" class="hover:text-black">Kurtkalar</a></li>
+          <li><a href="#katalog" onclick="setCategory('Ko\'ylaklar')" class="hover:text-black">Ko'ylaklar</a></li>
+          <li><a href="#katalog" onclick="setCategory('Oyoq kiyim')" class="hover:text-black">Oyoq kiyim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.18em] font-semibold mb-4">Aloqa</h4>
+        <ul class="space-y-2 text-neutral-600 text-xs">
+          <li>Toshkent / Samarqand, O'zbekiston</li>
+          <li>+998 90 123 45 67</li>
+          <li>info@kingwear.uz</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.18em] font-semibold mb-4">Yangiliklar</h4>
+        <form onsubmit="event.preventDefault(); alert('Obuna boldingiz!');" class="flex">
+          <input type="email" required placeholder="Email manzilingiz" class="flex-1 border border-neutral-300 px-3 py-2 text-xs outline-none focus:border-black bg-white" />
+          <button type="submit" class="bg-black text-white px-4 py-2 text-xs uppercase tracking-wider">OK</button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-neutral-200 py-5 text-center text-[11px] text-neutral-500">
+      © 2026 KING Menswear. Barcha huquqlar himoyalangan. Suratlar manbasi: SOURCES.md (Unsplash).
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div id="drawer-backdrop" onclick="closeAllDrawers()" class="hidden fixed inset-0 bg-black/40 z-50"></div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-5 border-b border-neutral-200 flex items-center justify-between">
+      <h3 class="text-sm uppercase tracking-[0.2em] font-semibold">Savat</h3>
+      <button onclick="closeAllDrawers()" class="p-1 hover:bg-neutral-100">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto px-5"></div>
+    <div class="p-5 border-t border-neutral-200 bg-neutral-50">
+      <div class="flex justify-between text-sm font-semibold mb-4">
+        <span>Jami:</span>
+        <span id="cart-subtotal">0 so'm</span>
+      </div>
+      <button onclick="checkoutOrder()" class="w-full bg-black text-white py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-neutral-800 transition">
+        Buyurtma berish
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/50" onclick="closeAllDrawers()"></div>
+    <div class="relative bg-white max-w-3xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden shadow-2xl z-10">
+      <img id="qv-img" src="" alt="" class="w-full h-80 md:h-full object-cover bg-neutral-100" />
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-start">
+            <p id="qv-cat" class="text-[11px] uppercase tracking-[0.2em] text-neutral-500"></p>
+            <button onclick="closeAllDrawers()" class="p-1 -mt-1 -mr-1">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <h3 id="qv-title" class="text-xl font-medium mt-1"></h3>
+          <p id="qv-price" class="text-lg font-semibold mt-2"></p>
+          <p id="qv-desc" class="text-xs text-neutral-600 mt-4 leading-relaxed"></p>
+          <p class="text-xs text-neutral-500 mt-3">Mato: <span id="qv-mat" class="text-neutral-900 font-medium"></span></p>
+          <div class="mt-5">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 mb-2">O'lchamni tanlang</p>
+            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+        <button onclick="addFromQuickView()" class="mt-8 w-full bg-black text-white py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-neutral-800 transition">
+          Savatga qo'shish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
